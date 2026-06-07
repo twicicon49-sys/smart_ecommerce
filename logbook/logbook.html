@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BIT3208 Logbook – Advanced Web Design and Development</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #f4f6fb;
+    }
+
+    /* ---------- PAGE WRAPPER ---------- */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #fff;
+      padding: 25mm 20mm 20mm 25mm;
+      box-shadow: 0 4px 24px rgba(0,0,0,.12);
+      page-break-after: always;
+      position: relative;
+    }
+
+    /* ---------- COVER PAGE ---------- */
+    .cover-header {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 3px solid #1565c0;
+      margin-bottom: 22px;
+    }
+    .cover-header .uni-name {
+      font-size: 13px; font-weight: 600; color: #1565c0; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .cover-header .unit-code {
+      font-size: 32px; font-weight: 700; color: #1a1a2e; margin: 6px 0 4px;
+    }
+    .cover-header .unit-name {
+      font-size: 14px; color: #555; font-weight: 400;
+    }
+    .cover-header .doc-type {
+      display: inline-block; margin-top: 10px;
+      background: #1565c0; color: #fff;
+      padding: 5px 20px; border-radius: 20px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    .cover-section-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #1565c0; margin: 18px 0 8px;
+    }
+
+    .cover-table { width: 100%; border-collapse: collapse; }
+    .cover-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e8eaf6;
+    }
+    .cover-table td:first-child {
+      font-weight: 600; color: #444; width: 45%; font-size: 12px;
+    }
+    .cover-table td:last-child {
+      color: #1a1a2e; font-size: 12px;
+    }
+    .fill-line {
+      display: inline-block; border-bottom: 1px solid #bbb;
+      min-width: 200px; height: 16px; vertical-align: bottom;
+    }
+
+    .cover-github-box {
+      margin-top: 18px; border: 2px dashed #1565c0;
+      border-radius: 8px; padding: 14px 16px; background: #e8f0fe;
+    }
+    .cover-github-box p { font-size: 12px; color: #1a237e; margin-bottom: 6px; font-weight: 500; }
+    .cover-github-box .link-row { font-size: 12px; color: #555; margin: 4px 0; }
+    .cover-github-box .link-row span { color: #1565c0; }
+
+    /* ---------- TOC ---------- */
+    .toc-title { font-size: 20px; font-weight: 700; color: #1565c0; margin-bottom: 20px; border-bottom: 2px solid #e8eaf6; padding-bottom: 10px; }
+    .toc-table { width: 100%; border-collapse: collapse; }
+    .toc-table thead tr { background: #1565c0; color: #fff; }
+    .toc-table thead td { padding: 10px 14px; font-weight: 600; font-size: 12px; }
+    .toc-table tbody tr:nth-child(even) { background: #f5f7ff; }
+    .toc-table tbody td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid #e8eaf6; }
+    .toc-table tbody td:last-child { text-align: right; color: #888; font-weight: 500; }
+
+    /* ---------- WEEK PAGES ---------- */
+    .week-banner {
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      color: #fff; border-radius: 10px;
+      padding: 16px 22px; margin-bottom: 20px;
+    }
+    .week-banner .week-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: .8; }
+    .week-banner .week-title { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .week-banner .week-subtitle { font-size: 12px; opacity: .85; margin-top: 3px; }
+
+    .section-heading {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #1565c0; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-heading::after { content: ''; flex: 1; height: 1px; background: #c5cae9; }
+
+    /* ---------- FIGURE BOXES ---------- */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .fig-box {
+      border: 2px dashed #90a4ae;
+      border-radius: 8px;
+      background: #f8f9ff;
+      overflow: hidden;
+    }
+    .fig-box .fig-placeholder {
+      height: 160px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px; color: #90a4ae;
+    }
+    .fig-box .fig-placeholder svg { width: 36px; height: 36px; }
+    .fig-box .fig-placeholder span { font-size: 11px; }
+    .fig-box .fig-caption {
+      background: #e8eaf6; padding: 7px 10px;
+      font-size: 11px; color: #283593; font-weight: 500; border-top: 1px solid #c5cae9;
+    }
+    .fig-box .fig-caption b { color: #1565c0; }
+
+    /* ---------- REFLECTION BOX ---------- */
+    .reflection-box {
+      border: 1px solid #c5cae9; border-radius: 8px;
+      padding: 14px 16px; background: #fafbff;
+      margin-top: 6px;
+    }
+    .reflection-box .note { font-size: 10px; color: #888; margin-bottom: 8px; font-style: italic; }
+    .reflection-prompts { list-style: none; padding: 0; margin-bottom: 10px; }
+    .reflection-prompts li {
+      font-size: 11px; color: #444; padding: 2px 0 2px 14px; position: relative;
+    }
+    .reflection-prompts li::before { content: '•'; position: absolute; left: 0; color: #1565c0; }
+    .reflection-lines { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .reflection-lines div {
+      border-bottom: 1px solid #c5cae9; height: 18px; width: 100%;
+    }
+
+    /* ---------- EXAMPLE BOX ---------- */
+    .example-box {
+      background: #e8f5e9; border-left: 4px solid #43a047;
+      border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 10px;
+    }
+    .example-box .ex-label { font-size: 10px; font-weight: 700; color: #2e7d32; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .example-box p { font-size: 11px; color: #1b5e20; line-height: 1.5; }
+
+    /* ---------- TOOLS TABLE ---------- */
+    .tools-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .tools-table th { background: #1565c0; color: #fff; padding: 8px 12px; font-size: 11px; text-align: left; }
+    .tools-table td { padding: 7px 12px; font-size: 11px; border-bottom: 1px solid #e8eaf6; }
+    .tools-table tr:nth-child(even) td { background: #f5f7ff; }
+
+    /* ---------- NOTICE BOXES ---------- */
+    .notice { border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 11px; }
+    .notice-warn { background: #fff3e0; border-left: 4px solid #ef6c00; color: #bf360c; }
+    .notice-info { background: #e3f2fd; border-left: 4px solid #1565c0; color: #0d47a1; }
+    .notice .n-label { font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: .8px; margin-bottom: 3px; }
+
+    /* ---------- CHECKLIST ---------- */
+    .checklist { list-style: none; padding: 0; margin: 8px 0; }
+    .checklist li { font-size: 11px; padding: 3px 0; }
+    .checklist li.ok::before { content: '✅ '; }
+    .checklist li.no::before { content: '❌ '; }
+
+    /* ---------- FOOTER ---------- */
+    .page-footer {
+      position: absolute; bottom: 12mm; left: 25mm; right: 20mm;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #e8eaf6; padding-top: 6px;
+      font-size: 10px; color: #999;
+    }
+
+    /* ---------- DOWNLOAD ACTIONS CONTAINER ---------- */
+    .download-actions {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(21,101,192,.4);
+      transition: all .2s ease;
+      text-decoration: none;
+    }
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(21,101,192,.5);
+    }
+    .download-btn.secondary {
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      box-shadow: 0 6px 24px rgba(46,125,50,.35);
+    }
+    .download-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+      .download-btn { display: none !important; }
+      .fig-box { border: 2px dashed #999 !important; background: #fff !important; }
+      .fig-placeholder { height: 160px !important; color: #bbb !important; }
+      .week-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toc-table thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: COVER ===================== -->
+<div class="page">
+  <div class="cover-header">
+    <div class="uni-name">School of Computing and Informatics</div>
+    <div class="unit-code">BIT3208</div>
+    <div class="unit-name">Advanced Web Design and Development</div>
+    <div class="doc-type">Student Practical Logbook</div>
+  </div>
+
+  <div class="cover-section-title">Student Details</div>
+  <table class="cover-table">
+    <tr><td>Student Name</td><td><span class="fill-line"></span></td></tr>
+    <tr><td>Admission Number</td><td><span class="fill-line"></span></td></tr>
+    <tr><td>Course / Class</td><td><span class="fill-line"></span></td></tr>
+    <tr><td>Unit Code</td><td>BIT3208</td></tr>
+    <tr><td>Unit Name</td><td>Advanced Web Design and Development</td></tr>
+    <tr><td>Lecturer Name</td><td><span class="fill-line"></span></td></tr>
+    <tr><td>Semester / Academic Year</td><td><span class="fill-line"></span></td></tr>
+  </table>
+
+  <div class="cover-section-title">Project Details</div>
+  <table class="cover-table">
+    <tr><td>Project Title</td><td><span class="fill-line" style="min-width:240px"></span></td></tr>
+    <tr><td>Selected Technologies</td><td><span class="fill-line" style="min-width:240px"></span></td></tr>
+  </table>
+
+  <div class="cover-section-title">Online Portfolio / GitHub Link</div>
+  <div class="cover-github-box">
+    <p>Students MUST provide one of the following:</p>
+    <div class="link-row">🔗 <span>GitHub Repository:</span> <span class="fill-line" style="min-width:260px"></span></div>
+    <div class="link-row">🌐 <span>Online Portfolio:</span> <span class="fill-line" style="min-width:260px"></span></div>
+    <div class="link-row">🚀 <span>Live Hosting Link:</span> <span class="fill-line" style="min-width:260px"></span></div>
+  </div>
+
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 1</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: TOC ===================== -->
+<div class="page">
+  <div class="toc-title">Table of Contents</div>
+  <table class="toc-table">
+    <thead>
+      <tr><td>Week</td><td>Topic / Title</td><td>Page</td></tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <!-- ===================== DOWNLOAD CENTER (Page 2) ===================== -->
+  <div class="section-heading" style="margin-top:30px">Download Center</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px;">
+    <a href="download.php" style="text-decoration:none;background:#f1f8e9;border:2px solid #2e7d32;padding:25px 15px;border-radius:12px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#1b5e20;transition:all .3s ease;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;margin-bottom:12px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <div style="font-weight:800;font-size:16px;">Download Word (.doc)</div>
+      <div style="font-size:12px;opacity:.8;margin-top:5px;line-height:1.4">Best for editing and inserting your screenshots</div>
+    </a>
+    <div onclick="window.print()" style="cursor:pointer;text-decoration:none;background:#e3f2fd;border:2px solid #1565c0;padding:25px 15px;border-radius:12px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#0d47a1;transition:all .3s ease;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;margin-bottom:12px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <div style="font-weight:800;font-size:16px;">Download as PDF</div>
+      <div style="font-size:12px;opacity:.8;margin-top:5px;line-height:1.4">Best for printing or sharing your final logbook</div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: WEEK 1 ===================== -->
+<div class="page">
+  <div class="week-banner">
+    <div class="week-label">Week 1</div>
+    <div class="week-title">Local Environment Setup</div>
+    <div class="week-subtitle">Installation and Testing of Local Development Environment</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 1:</b> Installation of XAMPP / WAMP / Laragon – showing installation success</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 2:</b> Apache and MySQL Running – XAMPP Control Panel</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 3:</b> Localhost Test Page – browser running localhost</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 4:</b> Hello World Test – first PHP or HTML page running</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 5:</b> Database Connection Test – successful connection to MySQL</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: what you learned | technologies used | challenges encountered | what each screenshot demonstrates</div>
+    <div class="reflection-prompts">
+      <li>What did you learn this week?</li>
+      <li>Which technologies were used and why?</li>
+      <li>What challenges did you encounter?</li>
+      <li>What does each figure demonstrate about your setup?</li>
+    </div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="example-box">
+    <div class="ex-label">✅ Strong Reflection Example</div>
+    <p><em>Fig 5 shows successful connection between PHP and MySQL using <strong>mysqli_connect()</strong>. This confirmed that Apache and MySQL services were properly configured in XAMPP. The main challenge was ensuring the correct port was used for MySQL (3306) after a port conflict with another application.</em></p>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4: WEEK 2 ===================== -->
+<div class="page">
+  <div class="week-banner">
+    <div class="week-label">Week 2</div>
+    <div class="week-title">Wireframes and GUI Design</div>
+    <div class="week-subtitle">User Interface Planning and System Design</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 1:</b> Hand-drawn Wireframe – Login / Homepage layout</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 2:</b> Dashboard Layout Design – component arrangement</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 3:</b> Mobile View Mockup – responsive layout design</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 4:</b> Color Theme and Navigation Structure</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 5:</b> GUI Prototype in Figma / Canva / Draw.io</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: why the design was selected | UX considerations | navigation flow planning | intended users</div>
+    <div class="reflection-prompts">
+      <li>Why was this particular design/layout chosen?</li>
+      <li>What user experience considerations guided your design?</li>
+      <li>How was the navigation flow planned?</li>
+      <li>Who are the intended users of this system?</li>
+    </div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="example-box">
+    <div class="ex-label">✅ Strong Reflection Example</div>
+    <p><em>The dashboard layout was designed to reduce user clicks and improve accessibility. The navigation menu was positioned on the left for easier scalability as more modules are added. A mobile-first approach was taken in the mockup since the target users primarily access the system via smartphones.</em></p>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 5: WEEK 3 ===================== -->
+<div class="page">
+  <div class="week-banner">
+    <div class="week-label">Week 3</div>
+    <div class="week-title">JavaScript and PHP Basics</div>
+    <div class="week-subtitle">Frontend Interaction and Backend Foundations</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 1:</b> JavaScript Form Validation – preventing empty/invalid input</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 2:</b> Password Strength Checker – real-time feedback</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 3:</b> PHP Syntax Practice – basic script output</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 4:</b> Database Connection Script – PHP connecting to MySQL</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Insert Screenshot Here</span>
+      </div>
+      <div class="fig-caption"><b>Fig 5:</b> Dynamic User Input Handling – PHP processing and displaying form data</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: how frontend and backend interact | purpose of validation | why DB connection matters | technologies used</div>
+    <div class="reflection-prompts">
+      <li>How do JavaScript (frontend) and PHP (backend) interact?</li>
+      <li>Why is client-side validation important even when server-side exists?</li>
+      <li>Why is a database connection fundamental to the system?</li>
+      <li>What technologies were applied and what did each contribute?</li>
+    </div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="example-box">
+    <div class="ex-label">✅ Strong Reflection Example</div>
+    <p><em>The login validation prevents users from submitting empty forms. PHP was used to process form data while MySQL stored the records. JavaScript improved user interaction before data reaches the server, reducing unnecessary server requests and improving response time.</em></p>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 5: WEEK 4 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 4</div>
+    <div class="week-title">User Authentication</div>
+    <div class="week-subtitle">Login, Registration, and Password Hashing</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Login Form – HTML/CSS design</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Registration Form – input fields and validation</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> PHP Authentication Script – session-based login</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Database – Users table with hashed passwords</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Successful Login Redirect – user dashboard after authentication</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: authentication flow | password hashing method | session usage | security considerations</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 6: WEEK 5 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 5</div>
+    <div class="week-title">CRUD Operations</div>
+    <div class="week-subtitle">Create, Read, Update, and Delete with PHP & MySQL</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Data Entry Form – interface for adding records</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> PHP SQL Insert Script – handling backend data creation</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Data Table Display – showing retrieved records from database</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Edit/Update Interface – modifying existing records</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Delete Operation – confirmation and removal of records</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: CRUD flow | SQL queries used | database interaction | validation during data entry</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 11</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 7: WEEK 6 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 6</div>
+    <div class="week-title">Session Management</div>
+    <div class="week-subtitle">User Sessions, Cookies, and Access Control</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Session Initialization – session_start() implementation</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Protected Page Logic – checking for active user sessions</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Logout Script – session destruction and redirection</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> User Role Display – dynamic content based on privileges</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Cookie Usage – persistent user data/preferences</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: session security | state management | access control logic | session timeout handling</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 13</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 8: WEEK 7 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 7</div>
+    <div class="week-title">File Uploads</div>
+    <div class="week-subtitle">Media Handling and Server-side Storage</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Multi-part Form – HTML form for file selection</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Server-side Upload Script – move_uploaded_file() logic</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> File Validation – checking size, type, and dimensions</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Directory Structure – showing stored uploads on server</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Display Profile – rendering uploaded media in the UI</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: file validation importance | security (path traversal) | storage strategies | media optimization</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 15</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 9: WEEK 8 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 8</div>
+    <div class="week-title">Responsive Design</div>
+    <div class="week-subtitle">CSS Frameworks and Mobile Optimization</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Framework Integration – linking Bootstrap/Tailwind</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Grid Layout – using responsive columns for content</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Tablet View – UI behavior on medium screens</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Large Screen Layout – full dashboard experience</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Mobile Menu – hamburger navigation functionality</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: mobile-first approach | grid systems | breakpoints usage | accessibility in responsive UI</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 17</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 10: WEEK 9 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 9</div>
+    <div class="week-title">AJAX and Dynamic Loading</div>
+    <div class="week-subtitle">Asynchronous Backend Interaction</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Fetch API / jQuery AJAX – JavaScript request logic</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> JSON Backend – PHP script returning data in JSON format</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Loading Spinners – UX feedback during async calls</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Live Search / Real-time Update – UI changes without refresh</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Browser Console – inspecting network requests and responses</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: UX impact of AJAX | JSON vs HTML responses | error handling in Fetch | dynamic DOM manipulation</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 19</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 11: WEEK 10 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#37474f 0%,#263238 100%)">
+    <div class="week-label">Week 10</div>
+    <div class="week-title">APIs and External Integrations</div>
+    <div class="week-subtitle">Consuming Third-party Services</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> API Key Configuration – securing external credentials</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> External Request Logic – fetching data from third-party API</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Data Mapping – rendering external JSON into the local UI</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> REST Client Test – Postman/Insomnia testing endpoints</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Integrated Dashboard – combined local and external data</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: API authentication methods | handling asynchronous delays | transforming data | security of client keys</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 21</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 12: WEEK 11 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#37474f 0%,#263238 100%)">
+    <div class="week-label">Week 11</div>
+    <div class="week-title">Testing and Debugging</div>
+    <div class="week-subtitle">Quality Assurance and System Stability</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Form Edge Cases – testing empty, long, and invalid inputs</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Error Logging – PHP error logs showing caught exceptions</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Cross-browser Testing – Chrome vs Firefox/Edge</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Console Debugging – using console.table() and breakpoints</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Bug Fix Evidence – code diff showing a resolved issue</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: testing methodologies | importance of cross-browser support | debugging tools used | most difficult bug resolved</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 23</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 13: WEEK 12 ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#37474f 0%,#263238 100%)">
+    <div class="week-label">Week 12</div>
+    <div class="week-title">Deployment</div>
+    <div class="week-subtitle">Final Hosting and Presentation</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> GitHub Commit History – evidence of consistent version control</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Hosting Dashboard – Vercel/Netlify/Render settings</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> Online Live Link – browser showing system on a public URL</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Final System Demo – main functional features in action</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Portfolio Reflection – system listed on personal portfolio site</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: deployment challenges | production environment vs local | version control benefits | overall project takeaway</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 25</span>
+  </div>
+</div>
+
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#283593 0%,#1a237e 100%)">
+    <div class="week-label">Week 4</div>
+    <div class="week-title">User Authentication</div>
+    <div class="week-subtitle">Login, Registration, and Password Hashing</div>
+  </div>
+
+  <div class="section-heading">Required Evidence – Screenshots</div>
+  <div class="figures-grid">
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 1:</b> Login Form – HTML/CSS design</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 2:</b> Registration Form – input fields and validation</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 3:</b> PHP Authentication Script – session-based login</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 4:</b> Database – Users table with hashed passwords</div>
+    </div>
+    <div class="fig-box">
+      <div class="fig-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Insert Screenshot Here</span></div>
+      <div class="fig-caption"><b>Fig 5:</b> Successful Login Redirect – user dashboard after authentication</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Student Reflection <span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">(Maximum 100 Words)</span></div>
+  <div class="reflection-box">
+    <div class="note">Explain: authentication flow | password hashing method | session usage | security considerations</div>
+    <div class="reflection-lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+<!-- ===================== STANDARDS REFERENCE (Last Page) ===================== -->
+<div class="page">
+  <div class="week-banner" style="background: linear-gradient(135deg,#37474f 0%,#263238 100%)">
+    <div class="week-label">Reference</div>
+    <div class="week-title">Logbook Standards &amp; Requirements</div>
+    <div class="week-subtitle">Academic and Industry Guidelines</div>
+  </div>
+
+  <div class="section-heading">Screenshot Requirements</div>
+  <ul class="checklist">
+    <li class="ok">Every screenshot must have a figure number</li>
+    <li class="ok">Every screenshot must have a meaningful caption</li>
+    <li class="ok">Screenshots must show actual work done</li>
+    <li class="ok">Images must be clear and visible</li>
+    <li class="ok">Screenshots must match the week's topic</li>
+  </ul>
+
+  <div class="notice notice-warn">
+    <div class="n-label">⚠ Avoid</div>
+    Generic captions like "This is my system." — Always explain what the figure demonstrates technically.
+  </div>
+
+  <div class="section-heading">Recommended Tools</div>
+  <table class="tools-table">
+    <thead><tr><th>Activity</th><th>Suggested Tools</th></tr></thead>
+    <tbody>
+      <tr><td>Coding</td><td>VS Code</td></tr>
+      <tr><td>Design / Wireframes</td><td>Figma, Canva, Draw.io</td></tr>
+      <tr><td>Backend Server</td><td>XAMPP, WAMP, Laragon</td></tr>
+      <tr><td>Database</td><td>phpMyAdmin, MongoDB Compass</td></tr>
+      <tr><td>Version Control</td><td>GitHub</td></tr>
+      <tr><td>Deployment</td><td>Netlify, Vercel, Render</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-heading">What the Logbook Demonstrates</div>
+  <ul class="checklist">
+    <li class="ok">System development progress</li>
+    <li class="ok">Logical flow of pages and user interaction</li>
+    <li class="ok">Backend integration progress</li>
+    <li class="ok">Problem-solving evidence</li>
+    <li class="no">Long theoretical notes</li>
+    <li class="no">Generic or AI-generated descriptions without evidence</li>
+  </ul>
+
+  <div class="section-heading">Industry-Oriented Reminder</div>
+  <div class="notice notice-info">
+    <div class="n-label">ℹ Industry Expectation</div>
+    Modern web developers are expected to document progress professionally, use GitHub consistently, explain workflows clearly, demonstrate UI/UX thinking, show backend understanding, and build portfolio-ready systems.
+  </div>
+
+  <div class="page-footer">
+    <span>BIT3208 – Advanced Web Design and Development</span>
+    <span>Standards Reference</span>
+  </div>
+</div>
+
+<!-- ===================== DOWNLOAD BUTTONS ===================== -->
+<div class="download-actions">
+  <a href="download.php" class="download-btn secondary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      <line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+    </svg>
+    Download Word (.doc)
+  </a>
+  <button class="download-btn" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3m0 12-4-4m4 4 4-4"/>
+      <path d="M2 17v1a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-1"/>
+    </svg>
+    Download as PDF
+  </button>
+</div>
+
+</body>
+</html>
