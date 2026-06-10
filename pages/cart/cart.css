@@ -1,0 +1,156 @@
+/* ── Cart Page CSS (Modernised) ───────────────────── */
+
+.cart-layout {
+    max-width: 1000px;
+    margin: 2rem auto 4rem auto;
+    padding: 0 1.5rem;
+}
+
+.cart-layout h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-navy);
+    margin-bottom: 2.25rem;
+    letter-spacing: -0.03em;
+}
+
+.cart-table-wrapper {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.cart-table th {
+    background-color: rgba(241, 245, 249, 0.8);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.cart-item-info {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.cart-item-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.cart-item-title {
+    font-weight: 700;
+    color: var(--primary-navy);
+    font-size: 1rem;
+}
+
+.cart-qty-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cart-qty-form input[type="number"] {
+    width: 65px;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    text-align: center;
+    font-family: var(--font-family);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.cart-qty-form input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.cart-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Totals Summary Panel */
+.cart-summary {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: var(--shadow-md);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.summary-row.total {
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary-navy);
+    letter-spacing: -0.02em;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    margin-top: 1.25rem;
+}
+
+.empty-cart-message {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(8px);
+}
+
+.empty-cart-message p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}

@@ -1,194 +1,148 @@
 <?php
-include 'db.php';
+// dashboard.php
+require_once 'config/db.php';
+require_once 'includes/auth.php';
 
-if(!isset($_SESSION['user_id'])){
-    header("Location: login.php");
-    exit();
-}
+require_login();
+
+// Gather stats
+$prod_res = mysqli_query($conn, "SELECT COUNT(*) as c FROM products");
+$total_products = $prod_res ? mysqli_fetch_assoc($prod_res)['c'] : 0;
+
+$order_res = mysqli_query($conn, "SELECT COUNT(*) as c, SUM(total_amount) as rev FROM orders");
+$order_data = $order_res ? mysqli_fetch_assoc($order_res) : ['c' => 0, 'rev' => 0];
+$total_orders = $order_data['c'];
+$total_revenue = $order_data['rev'] ?? 0.00;
+
+$user_res = mysqli_query($conn, "SELECT COUNT(*) as c FROM users");
+$total_customers = $user_res ? mysqli_fetch_assoc($user_res)['c'] : 0;
+
+$page_title = 'Dashboard';
+$page_css   = 'pages/dashboard/dashboard.css';
+$page_js    = 'pages/dashboard/dashboard.js';
+include 'includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElectroMart Dashboard</title>
 
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div class="dashboard-container">
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-
-        <h2>ElectroMart</h2>
-
-        <div class="user-info">
-            <p>Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?></p>
-        </div>
-
-        <ul>
-            <li><a href="dashboard.php" class="active">Dashboard</a></li>
-            <li><a href="products.php">Products</a></li>
-            <li><a href="#orders">Orders</a></li>
-            <li><a href="#customers">Customers</a></li>
-            <li><a href="#payments">Payments</a></li>
-            <li><a href="#reports">Reports</a></li>
-            <li><a href="#settings">Settings</a></li>
-            <li><a href="logout.php">Logout</a></li>
-        </ul>
-
-    </div>
-
+<div class="page-container">
     <!-- Main Content -->
-    <div class="main-content">
-
-        <div class="topbar">
-            <h1>Admin Dashboard</h1>
-            <div class="topbar-right">
-                <span><?php echo date('l, F j, Y'); ?></span>
+    <main class="dashboard-content">
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p class="text-muted">Welcome back, <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong> (Admin Console)</p>
             </div>
+            <div class="date-display"><?php echo date('l, F j, Y'); ?></div>
         </div>
 
-        <!-- Statistics Cards -->
-        <div class="cards">
-
-            <div class="card">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
                 <h3>Total Products</h3>
-                <p>
-                <?php
-                $sql = "SELECT COUNT(*) as count FROM products";
-                $result = mysqli_query($conn, $sql);
-                $row = mysqli_fetch_assoc($result);
-                echo $row['count'];
-                ?>
-                </p>
+                <div class="value"><?php echo $total_products; ?></div>
             </div>
-
-            <div class="card">
+            <div class="stat-card">
                 <h3>Total Orders</h3>
-                <p>
-                <?php
-                $sql = "SELECT COUNT(*) as count FROM orders";
-                $result = mysqli_query($conn, $sql);
-                $row = mysqli_fetch_assoc($result);
-                echo $row['count'];
-                ?>
-                </p>
+                <div class="value"><?php echo $total_orders; ?></div>
             </div>
-
-            <div class="card">
+            <div class="stat-card">
                 <h3>Total Customers</h3>
-                <p>
-                <?php
-                $sql = "SELECT COUNT(*) as count FROM users";
-                $result = mysqli_query($conn, $sql);
-                $row = mysqli_fetch_assoc($result);
-                echo $row['count'];
-                ?>
-                </p>
+                <div class="value"><?php echo $total_customers; ?></div>
             </div>
-
-            <div class="card">
+            <div class="stat-card">
                 <h3>Total Revenue</h3>
-                <p>
-                <?php
-                $sql = "SELECT COUNT(*) as count FROM orders";
-                $result = mysqli_query($conn, $sql);
-                $row = mysqli_fetch_assoc($result);
-                $revenue = $row['count'] * 150; // Estimated revenue per order
-                echo '$' . number_format($revenue, 2);
-                ?>
-                </p>
+                <div class="value">$<?php echo number_format($total_revenue, 2); ?></div>
             </div>
-
         </div>
 
-        <!-- Customer Orders Section -->
-        <div class="table-section">
-            <h2>📋 Customer Orders</h2>
-            <table>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer Name</th>
-                    <th>Email</th>
-                    <th>Order Date</th>
-                    <th>Status</th>
-                </tr>
-                <?php
-                $sql = "SELECT o.id, u.username, u.email, o.order_date FROM orders o 
-                        LEFT JOIN users u ON o.user_id = u.id 
-                        ORDER BY o.order_date DESC LIMIT 10";
-                $result = mysqli_query($conn, $sql);
-                
-                if(mysqli_num_rows($result) > 0){
-                    while($row = mysqli_fetch_assoc($result)){
-                        $order_date = $row['order_date'] ? date('M d, Y', strtotime($row['order_date'])) : 'N/A';
-                ?>
-                <tr>
-                    <td>#<?php echo $row['id']; ?></td>
-                    <td><?php echo htmlspecialchars($row['username'] ?? 'Guest'); ?></td>
-                    <td><?php echo htmlspecialchars($row['email'] ?? 'N/A'); ?></td>
-                    <td><?php echo $order_date; ?></td>
-                    <td><span class="status-badge status-good">Completed</span></td>
-                </tr>
-                <?php 
-                    }
-                } else {
-                    echo "<tr><td colspan='5' style='text-align:center;'>No orders found</td></tr>";
-                }
-                ?>
-            </table>
+        <!-- Orders Section -->
+        <div class="dashboard-section">
+            <h2>Recent Orders</h2>
+            <div class="table-responsive">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Email</th>
+                            <th>Order Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $sql = "SELECT o.id, u.username, u.email, o.order_date, o.status FROM orders o 
+                                LEFT JOIN users u ON o.user_id = u.id 
+                                ORDER BY o.order_date DESC LIMIT 5";
+                        $result = mysqli_query($conn, $sql);
+                        
+                        if ($result && mysqli_num_rows($result) > 0) {
+                            while ($row = mysqli_fetch_assoc($result)) {
+                                $order_date = $row['order_date'] ? date('M d, Y', strtotime($row['order_date'])) : 'N/A';
+                                $status = $row['status'] ?? 'completed';
+                                $badge_class = ($status === 'completed' || $status === 'processing') ? 'badge-success' : 'badge-warning';
+                                ?>
+                                <tr>
+                                    <td>#<?php echo str_pad($row['id'], 6, '0', STR_PAD_LEFT); ?></td>
+                                    <td><?php echo htmlspecialchars($row['username'] ?? 'Guest'); ?></td>
+                                    <td><?php echo htmlspecialchars($row['email'] ?? 'N/A'); ?></td>
+                                    <td><?php echo $order_date; ?></td>
+                                    <td><span class="badge <?php echo $badge_class; ?>"><?php echo ucfirst($status); ?></span></td>
+                                </tr>
+                                <?php 
+                            }
+                        } else {
+                            echo "<tr><td colspan='5' style='text-align:center;'>No orders found</td></tr>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <!-- Payment Records Section -->
-        <div class="table-section">
-            <h2>💳 Payment Records</h2>
-            <table>
-                <tr>
-                    <th>Transaction ID</th>
-                    <th>Customer</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Payment Method</th>
-                    <th>Status</th>
-                </tr>
-                <?php
-                $sql = "SELECT o.id, u.username, o.order_date, 
-                        FLOOR(RAND() * 500 + 100) as amount FROM orders o 
-                        LEFT JOIN users u ON o.user_id = u.id 
-                        ORDER BY o.order_date DESC LIMIT 10";
-                $result = mysqli_query($conn, $sql);
-                
-                if(mysqli_num_rows($result) > 0){
-                    $payment_methods = ['Credit Card', 'Debit Card', 'PayPal', 'Bank Transfer'];
-                    while($row = mysqli_fetch_assoc($result)){
-                        $date = $row['order_date'] ? date('M d, Y h:i A', strtotime($row['order_date'])) : 'N/A';
-                        $payment_method = $payment_methods[array_rand($payment_methods)];
-                ?>
-                <tr>
-                    <td>#TXN<?php echo str_pad($row['id'], 6, '0', STR_PAD_LEFT); ?></td>
-                    <td><?php echo htmlspecialchars($row['username'] ?? 'Guest'); ?></td>
-                    <td>$<?php echo number_format($row['amount'], 2); ?></td>
-                    <td><?php echo $date; ?></td>
-                    <td><?php echo $payment_method; ?></td>
-                    <td><span class="status-badge status-good">Completed</span></td>
-                </tr>
-                <?php 
-                    }
-                } else {
-                    echo "<tr><td colspan='6' style='text-align:center;'>No payment records found</td></tr>";
-                }
-                ?>
-            </table>
+        <!-- Payments Section -->
+        <div class="dashboard-section">
+            <h2>Payment Records</h2>
+            <div class="table-responsive">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Seed payment records from orders for display purposes
+                        $sql = "SELECT o.id, u.username, o.order_date, o.total_amount FROM orders o 
+                                LEFT JOIN users u ON o.user_id = u.id 
+                                ORDER BY o.order_date DESC LIMIT 5";
+                        $result = mysqli_query($conn, $sql);
+                        
+                        if ($result && mysqli_num_rows($result) > 0) {
+                            while ($row = mysqli_fetch_assoc($result)) {
+                                $date = $row['order_date'] ? date('M d, Y h:i A', strtotime($row['order_date'])) : 'N/A';
+                                ?>
+                                <tr>
+                                    <td>#TXN<?php echo str_pad($row['id'], 6, '0', STR_PAD_LEFT); ?></td>
+                                    <td><?php echo htmlspecialchars($row['username'] ?? 'Guest'); ?></td>
+                                    <td>$<?php echo number_format($row['total_amount'], 2); ?></td>
+                                    <td><?php echo $date; ?></td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                </tr>
+                                <?php 
+                            }
+                        } else {
+                            echo "<tr><td colspan='5' style='text-align:center;'>No payment records found</td></tr>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
-
-        </div>
-
-    </div>
-
+    </main>
 </div>
 
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

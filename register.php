@@ -1,141 +1,111 @@
 <?php
-include 'db.php';
+// register.php
+require_once 'config/db.php';
+require_once 'includes/auth.php';
+
+if (is_logged_in()) {
+    header('Location: dashboard.php');
+    exit();
+}
 
 $error_msg = '';
 $success_msg = '';
 
-if(isset($_POST['register'])){
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = mysqli_real_escape_string($conn, trim($_POST['username'] ?? ''));
+    $email = mysqli_real_escape_string($conn, trim($_POST['email'] ?? ''));
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
 
-    $username = mysqli_real_escape_string($conn, $_POST['username']);
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $password = $_POST['password'];
-    $confirm_password = $_POST['confirm_password'];
+    if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
+        $error_msg = 'All fields are required.';
+    } elseif ($password !== $confirm_password) {
+        $error_msg = 'Passwords do not match.';
+    } elseif (strlen($password) < 6) {
+        $error_msg = 'Password must be at least 6 characters.';
+    } else {
+        // Check duplicate
+        $sql = "SELECT id FROM users WHERE email = '$email' OR username = '$username' LIMIT 1";
+        $result = mysqli_query($conn, $sql);
 
-    if($password != $confirm_password){
-        $error_msg = "Passwords do not match!";
-    } 
-    else if(strlen($password) < 6){
-        $error_msg = "Password must be at least 6 characters!";
-    } 
-    else {
-
-        $check_sql = "SELECT * FROM users WHERE email='$email' OR username='$username'";
-        $check_result = mysqli_query($conn, $check_sql);
-
-        if(mysqli_num_rows($check_result) > 0){
-            $error_msg = "Email or Username already exists!";
-        } 
-        else {
-
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
-            $sql = "INSERT INTO users(username, email, password) 
-                    VALUES('$username', '$email', '$hashed_password')";
-
-            if(mysqli_query($conn, $sql)){
-                $success_msg = "Registration Successful! You can now login.";
-            } 
-            else {
-                $error_msg = "Registration failed: " . mysqli_error($conn);
+        if ($result && mysqli_num_rows($result) > 0) {
+            $error_msg = 'Username or email already exists.';
+        } else {
+            $hashed = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "INSERT INTO users (username, email, password, role) VALUES ('$username', '$email', '$hashed', 'user')";
+            if (mysqli_query($conn, $sql)) {
+                $user_id = mysqli_insert_id($conn);
+                
+                // Initialize default user theme settings
+                mysqli_query($conn, "INSERT INTO user_settings (user_id, accent, navy) VALUES ($user_id, '#0ea5e9', '#0f2d56')");
+                
+                $success_msg = 'Registration successful! You can now log in.';
+            } else {
+                $error_msg = 'Registration failed. Please try again.';
             }
         }
     }
 }
+
+$page_title = 'Register';
+$page_css   = 'pages/register/register.css';
+$page_js    = 'pages/register/register.js';
+include 'includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register</title>
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join ElectroMart today</p>
 
-    <link rel="stylesheet" href="css/style.css">
+        <div id="client-error" class="alert alert-danger" style="display: none;"></div>
 
-    <style>
-        .strength-badge{
-            display:block;
-            margin-top:5px;
-            margin-bottom:10px;
-            font-weight:bold;
-        }
-    </style>
-</head>
-<body>
+        <?php if ($error_msg): ?>
+            <div class="alert alert-danger"><?php echo htmlspecialchars($error_msg); ?></div>
+        <?php endif; ?>
 
-<div class="form-container">
+        <?php if ($success_msg): ?>
+            <div class="alert alert-success"><?php echo htmlspecialchars($success_msg); ?></div>
+            <div class="footer-link">
+                <a href="login.php" class="btn btn-primary" style="width: 100%; display: block; margin-top: 1rem;">Go to Login</a>
+            </div>
+        <?php else: ?>
+            <form id="registerForm" method="POST" action="register.php">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required autocomplete="username">
+                </div>
 
-<h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter email" required autocomplete="email">
+                </div>
 
-<?php if($error_msg): ?>
-    <div class="error-message"><?php echo $error_msg; ?></div>
-<?php endif; ?>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                </div>
 
-<?php if($success_msg): ?>
-    <div class="success-message"><?php echo $success_msg; ?></div>
-    <p><a href="login.php">Click here to login</a></p>
+                <div class="strength-container">
+                    <div class="strength-bar">
+                        <div id="strengthFill" class="strength-fill"></div>
+                    </div>
+                    <span id="strengthText" class="strength-text">Enter password</span>
+                </div>
 
-<?php else: ?>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Confirm password" required autocomplete="new-password">
+                </div>
 
-<form method="POST">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
 
-<input type="text" name="username" placeholder="Username" required>
-
-<input type="email" name="email" placeholder="Email" required>
-
-<input type="password" id="password" name="password" placeholder="Password (min 6 characters)" required>
-
-<div id="strengthBadge" class="strength-badge">
-    Password Strength
+            <div class="footer-link">
+                <p>Already have an account? <a href="login.php">Login here</a></p>
+            </div>
+        <?php endif; ?>
+    </div>
 </div>
 
-<input type="password" name="confirm_password" placeholder="Confirm Password" required>
-
-<button type="submit" name="register">
-    Register
-</button>
-
-</form>
-
-<p>Already have an account? <a href="login.php">Login here</a></p>
-
-<?php endif; ?>
-
-</div>
-
-<script>
-const passwordInput = document.getElementById("password");
-const strengthBadge = document.getElementById("strengthBadge");
-
-passwordInput.addEventListener("keyup", function(){
-
-    let password = passwordInput.value;
-    let strength = 0;
-
-    if(password.length >= 8) strength++;
-    if(/[A-Z]/.test(password)) strength++;
-    if(/[a-z]/.test(password)) strength++;
-    if(/[0-9]/.test(password)) strength++;
-    if(/[^A-Za-z0-9]/.test(password)) strength++;
-
-    if(password.length === 0){
-        strengthBadge.innerHTML = "Password Strength";
-        strengthBadge.style.color = "black";
-    }
-    else if(strength <= 2){
-        strengthBadge.innerHTML = "Weak Password";
-        strengthBadge.style.color = "red";
-    }
-    else if(strength <= 4){
-        strengthBadge.innerHTML = "Medium Password";
-        strengthBadge.style.color = "orange";
-    }
-    else{
-        strengthBadge.innerHTML = "Strong Password";
-        strengthBadge.style.color = "green";
-    }
-});
-</script>
-
-<script src="js/script.js"></script>
-
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>
